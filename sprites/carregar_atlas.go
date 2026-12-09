@@ -7,21 +7,18 @@ import (
 	"os"
 )
 
-func CarregarAtlas(atlasPath string) *AtlasDados {
+func (a *AtlasDados) CarregarAtlas(atlasPath string) {
 
 	jsonBytes, err := os.ReadFile(atlasPath)
 	if err != nil {
 		log.Printf("error %s", err.Error())
 	}
-	//defer close(jsonBytes)
 
-	atlasStruct := AtlasDados{}
-	err = json.Unmarshal(jsonBytes, &atlasStruct)
+	err = json.Unmarshal(jsonBytes, a)
 	if err != nil {
 		log.Printf("error %s", err.Error())
 	}
 
-	return &atlasStruct
 }
 
 func (a *AtlasDados) Print() {

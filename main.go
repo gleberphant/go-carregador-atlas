@@ -14,9 +14,10 @@ var rotacao float32 = 0
 var posicao rl.Vector2 = rl.Vector2{X: 100, Y: 100}
 
 func main() {
-	atlasDados := sprites.CarregarAtlas("./recursos/sprite-atlas.json")
+	var atlasDados sprites.AtlasDados
+	atlasDados.CarregarAtlas("./recursos/sprite-atlas.json")
 	//atlasDados.Print()
-	game(atlasDados)
+	game(&atlasDados)
 
 }
 
@@ -93,11 +94,10 @@ func game(atlasDados *sprites.AtlasDados) {
 
 		rl.ClearBackground(rl.Black)
 
-		sprites.DesenharSprite(
+		atlasDados.DesenharSprite(
 			posicao,
 			rotacao,
 			chave,
-			atlasDados,
 		)
 
 		rl.DrawText(fmt.Sprintf("Rotacao %f  ", rotacao), 30, 30, 20, rl.White)
