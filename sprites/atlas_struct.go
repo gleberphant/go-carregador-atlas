@@ -1,7 +1,6 @@
 package sprites
 
-//var atlasPNGPath = "./recursos/sprite-atlas.png"
-//var atlasJSONPath = "./recursos/sprite-atlas.json"
+import rl "github.com/gen2brain/raylib-go/raylib"
 
 type AtlasDados struct {
 	Frames map[string]Frame `json:"frames,omitempty"`
@@ -14,7 +13,8 @@ type AtlasDados struct {
 			W int `json:"w,omitempty"`
 			H int `json:"h,omitempty"`
 		} `json:"size,omitempty"`
-	} `json:"meta,omitempty"`
+	} `json:"meta"`
+	Textura *rl.Texture2D
 }
 
 type Frame struct {

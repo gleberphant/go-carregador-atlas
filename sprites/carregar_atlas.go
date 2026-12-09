@@ -8,9 +8,8 @@ import (
 )
 
 func CarregarAtlas(atlasPath string) *AtlasDados {
-	atlasPath = "./recursos/sprite-atlas"
 
-	jsonBytes, err := os.ReadFile(atlasPath + ".json")
+	jsonBytes, err := os.ReadFile(atlasPath)
 	if err != nil {
 		log.Printf("error %s", err.Error())
 	}

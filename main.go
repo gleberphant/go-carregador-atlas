@@ -14,7 +14,7 @@ var rotacao float32 = 0
 var posicao rl.Vector2 = rl.Vector2{X: 100, Y: 100}
 
 func main() {
-	atlasDados := sprites.CarregarAtlas("./recursos/sprite-atlas")
+	atlasDados := sprites.CarregarAtlas("./recursos/sprite-atlas.json")
 	//atlasDados.Print()
 	game(atlasDados)
 
@@ -24,6 +24,8 @@ func game(atlasDados *sprites.AtlasDados) {
 	rl.InitWindow(larguraTela, alturaTela, "carregador de atlas")
 	rl.SetTargetFPS(60)
 	atlasTextura := rl.LoadTexture("./recursos/" + atlasDados.Meta.Image)
+
+	atlasDados.Textura = &atlasTextura
 
 	chavesAndar := make([]string, 0, len(atlasDados.Frames))
 	chavesAndar = chavesAndar[:0]
@@ -58,63 +60,48 @@ func game(atlasDados *sprites.AtlasDados) {
 
 	}
 
-	var frame sprites.Frame
 	var tempoFrame float32
 	var i int = 0
 
 	rl.TraceLog(rl.LogInfo, "iniciando loop")
-	//rl.SetTraceLogLevel(rl.LogError)
 
-	frame = atlasDados.Frames[chavesParar[0]]
-
-	var chave *[]string
-
+	var chavesSelecionada *[]string
+	var chave string = chavesParar[0]
+	var fps float32
+	var dt float32
 	for !rl.WindowShouldClose() {
 
-		chave = &chavesParar
-
-		if estado == ANDAR {
-
-			//tempoFrame = 0
-			//i = 0
-			chave = &chavesAndar
-			if i > len(*chave) {
-				i = 0
-			}
-
-		}
-
-		fps := rl.GetFPS()
-		dt := rl.GetFrameTime() //* float32(fps)
+		fps = float32(rl.GetFPS())
+		dt = rl.GetFrameTime()
 		tempoFrame += dt
 
+		chavesSelecionada = &chavesParar
+
+		if estado == ANDAR {
+			chavesSelecionada = &chavesAndar
+		}
+
 		if tempoFrame > 0.1 {
-
-			i = (i + 1) % len(*chave)
-
-			kf := (*chave)[i]
-
-			frame = atlasDados.Frames[kf]
-
+			i = (i + 1) % len(*chavesSelecionada)
+			chave = (*chavesSelecionada)[i]
 			tempoFrame = 0
-
 		}
 
 		controles(dt * float32(fps))
+
 		rl.BeginDrawing()
 
 		rl.ClearBackground(rl.Black)
 
-		rl.DrawTexturePro(atlasTextura,
-			rl.Rectangle{X: frame.Frame.X, Y: frame.Frame.Y, Width: frame.Frame.W, Height: frame.Frame.H}, //dest,
-			rl.Rectangle{X: posicao.X, Y: posicao.Y, Width: frame.Frame.W, Height: frame.Frame.H},         //dest
-			rl.Vector2{X: frame.Frame.W * frame.Pivot.X, Y: frame.Frame.H * frame.Pivot.Y},                //origin
-			rotacao,  //rotatior float
-			rl.White, //tint
+		sprites.DesenharSprite(
+			posicao,
+			rotacao,
+			chave,
+			atlasDados,
 		)
 
 		rl.DrawText(fmt.Sprintf("Rotacao %f  ", rotacao), 30, 30, 20, rl.White)
-		rl.DrawText(fmt.Sprintf("FPS %d  ", fps), 30, 60, 20, rl.White)
+		rl.DrawText(fmt.Sprintf("FPS %f  ", fps), 30, 60, 20, rl.White)
 		rl.EndDrawing()
 	}
 }
