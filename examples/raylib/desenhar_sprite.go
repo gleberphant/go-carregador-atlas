@@ -5,7 +5,7 @@ import (
 	"github.com/gleberphant/go-carregador-atlas/atlas"
 )
 
-func DesenharSprite(posicao rl.Vector2, rotacao float32, chave string, textura rl.Texture2D, a *atlas.AtlaData) {
+func DesenharSprite(posicao rl.Vector2, rotacao float32, chave string, textura rl.Texture2D, a *atlas.PackageData) {
 
 	frame := a.Frames[chave]
 
