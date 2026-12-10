@@ -1,6 +1,6 @@
 package atlas
 
-type AtlaData struct {
+type PackageData struct {
 	Frames map[string]Frame `json:"frames,omitempty"`
 	Meta   struct {
 		App     string `json:"app"`

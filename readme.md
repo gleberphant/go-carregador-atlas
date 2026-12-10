@@ -1,4 +1,4 @@
-# sprites (`go-carregar-atlas`)
+# atlas (`go-carregador-atlas`)
 
 Pacote Go sem dependências externas para carregar arquivos JSON de atlas gerados pelo [Free Texture Packer](https://free-tex-packer.com/) em structs Go.
 
@@ -7,7 +7,7 @@ Por utilizar apenas a biblioteca padrão do Go, pode ser usado em conjunto com q
 ## Instalação
 
 ```bash
-go get github.com/gleberphant/go-carregar-atlas/sprites
+go get github.com/gleberphant/go-carregador-atlas/atlas
 ```
 
 ## Formato suportado
@@ -44,26 +44,26 @@ package main
 import (
 	"fmt"
 
-	"github.com/gleberphant/go-carregar-atlas/sprites"
+	"github.com/gleberphant/go-carregador-atlas/atlas"
 )
 
 func main() {
-	var atlas sprites.AtlasDados
-	atlas.CarregarAtlas("./recursos/sprite-atlas.json")
+	var dados atlas.PackageData
+	dados.LoadAtlas("./recursos/sprite-atlas.json")
 
 	// Acessando metadados do atlas
-	fmt.Println("Imagem:", atlas.Meta.Image)
-	fmt.Println("Tamanho:", atlas.Meta.Size.W, "x", atlas.Meta.Size.H)
+	fmt.Println("Imagem:", dados.Meta.Image)
+	fmt.Println("Tamanho:", dados.Meta.Size.W, "x", dados.Meta.Size.H)
 
 	// Acessando os dados de um frame específico
-	frame := atlas.Frames["gato/parado/10"]
+	frame := dados.Frames["gato/parado/10"]
 	fmt.Printf("Recorte: x=%.0f y=%.0f w=%.0f h=%.0f\n",
 		frame.Frame.X, frame.Frame.Y, frame.Frame.W, frame.Frame.H,
 	)
 	fmt.Printf("Pivot: x=%.2f y=%.2f\n", frame.Pivot.X, frame.Pivot.Y)
 
 	// Imprime todos os frames e metadados no terminal (debug)
-	atlas.Print()
+	dados.PrintFrames()
 }
 ```
 
@@ -71,20 +71,19 @@ func main() {
 
 ### Structs
 
-- **`AtlasDados`**: estrutura principal do atlas.
+- **`PackageData`**: estrutura principal do atlas.
   - `Frames map[string]Frame`: mapa com todos os frames indexados pela chave do sprite.
   - `Meta`: metadados do atlas (`App`, `Version`, `Image`, `Format`, `Size.W`, `Size.H`).
 - **`Frame`**: dados de um sprite individual.
-  - `Frame Retangulo`: posição e dimensões do sprite na textura do atlas.
+  - `Frame Rect`: posição e dimensões do sprite na textura do atlas.
+  - `SpriteSourceSize Rect`: posição e tamanho do sprite após o recorte (`trim`).
+  - `SourceSize Rect`: dimensões originais do sprite antes do recorte.
   - `Rotated bool`: indica se o sprite foi rotacionado no empacotamento.
   - `Trimmed bool`: indica se bordas transparentes foram removidas.
-  - `SpriteSourceSize Retangulo`: posição e tamanho do sprite após o recorte (`trim`).
-  - `SourceSize Retangulo`: dimensões originais do sprite antes do recorte.
-  - `Pivot Pivot`: ponto de pivô normalizado (`X`, `Y`).
-- **`Retangulo`**: coordenadas e dimensões (`X`, `Y`, `W`, `H` do tipo `float32`).
-- **`Pivot`**: coordenadas do ponto de origem (`X`, `Y` do tipo `float32`).
+  - `Pivot`: ponto de pivô normalizado (`X`, `Y` do tipo `float32`).
+- **`Rect`**: coordenadas e dimensões (`X`, `Y`, `W`, `H` do tipo `float32`).
 
 ### Métodos
 
-- **`(*AtlasDados).CarregarAtlas(atlasPath string)`**: lê o arquivo JSON no caminho informado e preenche a struct `AtlasDados`.
-- **`(*AtlasDados).Print()`**: exibe os frames e metadados carregados no terminal para depuração.
+- **`(*PackageData).LoadAtlas(atlasPath string)`**: lê o arquivo JSON no caminho informado e preenche a struct `PackageData`.
+- **`(*PackageData).PrintFrames()`**: exibe os frames e metadados carregados no terminal para depuração.

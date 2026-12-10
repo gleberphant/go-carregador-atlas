@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-func (a *AtlaData) CarregarAtlas(atlasPath string) {
+func (a *PackageData) LoadAtlas(atlasPath string) {
 
 	jsonBytes, err := os.ReadFile(atlasPath)
 	if err != nil {
@@ -21,15 +21,14 @@ func (a *AtlaData) CarregarAtlas(atlasPath string) {
 
 }
 
-func (a *AtlaData) Print() {
+func (a *PackageData) PrintFrames() {
 
 	for nome, frames := range a.Frames {
 
 		fmt.Printf(
-			"\n nome | %s Frame: %f ",
+			"\n Key %s | Frame Data: %f ",
 			nome,
 			frames.Frame,
-			//frames.SpriteSourceSize,
 		)
 	}
 
