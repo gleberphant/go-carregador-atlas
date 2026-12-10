@@ -14,15 +14,15 @@ var rotacao float32 = 0
 var posicao rl.Vector2 = rl.Vector2{X: 100, Y: 100}
 
 func main() {
-	var atlasDados atlas.AtlaData
+	var atlasDados atlas.PackageData
 
-	atlasDados.CarregarAtlas("./recursos/sprite-atlas.json")
+	atlasDados.LoadAtlas("./recursos/sprite-atlas.json")
 	//atlasDados.Print()
 	game(&atlasDados)
 
 }
 
-func game(atlasDados *atlas.AtlaData) {
+func game(atlasDados *atlas.PackageData) {
 	rl.InitWindow(larguraTela, alturaTela, "carregador de atlas")
 	rl.SetTargetFPS(60)
 	atlasTextura := rl.LoadTexture("./recursos/" + atlasDados.Meta.Image)
