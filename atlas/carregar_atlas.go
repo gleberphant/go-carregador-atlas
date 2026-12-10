@@ -1,4 +1,4 @@
-package sprites
+package atlas
 
 import (
 	"encoding/json"
@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-func (a *AtlasDados) CarregarAtlas(atlasPath string) {
+func (a *AtlaData) CarregarAtlas(atlasPath string) {
 
 	jsonBytes, err := os.ReadFile(atlasPath)
 	if err != nil {
@@ -21,7 +21,7 @@ func (a *AtlasDados) CarregarAtlas(atlasPath string) {
 
 }
 
-func (a *AtlasDados) Print() {
+func (a *AtlaData) Print() {
 
 	for nome, frames := range a.Frames {
 

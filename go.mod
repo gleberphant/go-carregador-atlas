@@ -1,10 +1,3 @@
-module github.com/gleberphant/go-carregar-atlas
+module github.com/gleberphant/go-carregador-atlas
 
 go 1.26.6
-
-require github.com/gen2brain/raylib-go/raylib v0.63.0
-
-require (
-	github.com/ebitengine/purego v0.10.2 // indirect
-	github.com/jupiterrider/ffi v0.8.0 // indirect
-)
