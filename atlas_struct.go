@@ -1,4 +1,4 @@
-package atlas
+package gocarregaratlas
 
 type PackageData struct {
 	Frames map[string]Frame `json:"frames,omitempty"`

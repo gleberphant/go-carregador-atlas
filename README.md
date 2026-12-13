@@ -1,4 +1,4 @@
-# atlas (`go-carregador-atlas`)
+# go-carregador-atlas (`package gocarregaratlas`)
 
 Pacote Go sem dependências externas para carregar arquivos JSON de atlas gerados pelo [Free Texture Packer](https://free-tex-packer.com/) em structs Go.
 
@@ -7,7 +7,7 @@ Por utilizar apenas a biblioteca padrão do Go, pode ser usado em conjunto com q
 ## Instalação
 
 ```bash
-go get github.com/gleberphant/go-carregador-atlas/atlas
+go get github.com/gleberphant/go-carregador-atlas
 ```
 
 ## Formato suportado
@@ -43,13 +43,16 @@ package main
 
 import (
 	"fmt"
+	"log"
 
-	"github.com/gleberphant/go-carregador-atlas/atlas"
+	gocarregaratlas "github.com/gleberphant/go-carregador-atlas"
 )
 
 func main() {
-	var dados atlas.PackageData
-	dados.LoadAtlas("./recursos/sprite-atlas.json")
+	var dados gocarregaratlas.PackageData
+	if err := dados.LoadAtlas("./recursos/sprite-atlas.json"); err != nil {
+		log.Fatal(err)
+	}
 
 	// Acessando metadados do atlas
 	fmt.Println("Imagem:", dados.Meta.Image)
@@ -85,5 +88,28 @@ func main() {
 
 ### Métodos
 
-- **`(*PackageData).LoadAtlas(atlasPath string)`**: lê o arquivo JSON no caminho informado e preenche a struct `PackageData`.
+- **`(*PackageData).LoadAtlas(atlasPath string) error`**: lê o arquivo JSON no caminho informado e preenche a struct `PackageData`, retornando erro caso ocorra falha na leitura do arquivo ou na decodificação do JSON.
 - **`(*PackageData).PrintFrames()`**: exibe os frames e metadados carregados no terminal para depuração.
+
+## Testes
+
+```bash
+go test -v ./...
+```
+
+
+
+## Autor
+
+Desenvolvido por **Handerson Gleber de Lima Cavalcanti** ([@gleberphant](https://github.com/gleberphant)).
+
+Se o projeto lhe ajudou, considere me doar um café :
+<a href="http://link.mercadopago.com.br/handersongleber" ><img src="https://img.shields.io/badge/Mercado%20Pago-00B1EA?logo=mercadopago&logoColor=fff&style=flat"></a>
+<a href="https://www.paypal.com/donate/?business=GZCPGEVTCZ8VW&no_recurring=0&currency_code=USD" ><img src="https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff&style=flat"></a>
+
+
+</div>
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.

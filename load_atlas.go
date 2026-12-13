@@ -1,24 +1,22 @@
-package atlas
+package gocarregaratlas
 
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"os"
 )
 
-func (a *PackageData) LoadAtlas(atlasPath string) {
-
+func (a *PackageData) LoadAtlas(atlasPath string) error {
 	jsonBytes, err := os.ReadFile(atlasPath)
 	if err != nil {
-		log.Printf("error %s", err.Error())
+		return fmt.Errorf("erro ao ler arquivo do atlas %q: %w", atlasPath, err)
 	}
 
-	err = json.Unmarshal(jsonBytes, a)
-	if err != nil {
-		log.Printf("error %s", err.Error())
+	if err := json.Unmarshal(jsonBytes, a); err != nil {
+		return fmt.Errorf("erro ao decodificar JSON do atlas %q: %w", atlasPath, err)
 	}
 
+	return nil
 }
 
 func (a *PackageData) PrintFrames() {
